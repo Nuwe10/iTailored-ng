@@ -46,6 +46,7 @@ async fn load_order_for_participant(
     let allowed = match claims.role {
         Role::Tailor => order.tailor_id == claims.sub,
         Role::Customer => order.customer_id == claims.sub,
+        Role::Admin => true,
     };
     if !allowed {
         return Err(AppError::Forbidden("you don't have access to this order".into()));

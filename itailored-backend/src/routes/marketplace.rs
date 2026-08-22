@@ -210,20 +210,24 @@ async fn get_tailor_qr(
     let frontend_base = state.config.frontend_base_url.trim_end_matches('/');
     let profile_url = format!("{frontend_base}/tailors/{id}");
 
-    // Generate QR code in-process using the `qrcode` + `image` crates
-    // We encode as PNG bytes, then return with the correct Content-Type.
+    // Generate QR code PNG. With the "image" feature enabled, Luma<u8> implements
+    // qrcode::render::Pixel so we can render directly to a greyscale ImageBuffer.
     use qrcode::QrCode;
     use image::Luma;
 
     let code = QrCode::new(profile_url.as_bytes())
         .map_err(|e| AppError::Internal(anyhow::anyhow!("QR encode error: {e}")))?;
-    let img = code.render::<Luma<u8>>().quiet_zone(true).module_dimensions(8, 8).build();
+
+    let img = code
+        .render::<Luma<u8>>()
+        .min_dimensions(280, 280)
+        .build();
 
     let mut png_bytes: Vec<u8> = Vec::new();
     {
-        use image::ImageOutputFormat;
+        use image::ImageFormat;
         let mut cursor = std::io::Cursor::new(&mut png_bytes);
-        img.write_to(&mut cursor, ImageOutputFormat::Png)
+        img.write_to(&mut cursor, ImageFormat::Png)
             .map_err(|e| AppError::Internal(anyhow::anyhow!("PNG encode error: {e}")))?;
     }
 

@@ -30,7 +30,7 @@ struct GalleryQuery {
 /// or (for a customer) the tailor who onboarded them.
 async fn relevant_tailor_id(state: &AppState, claims: &Claims) -> AppResult<Uuid> {
     match claims.role {
-        Role::Tailor => Ok(claims.sub),
+        Role::Tailor | Role::Admin => Ok(claims.sub),
         Role::Customer => {
             let row: Option<Uuid> =
                 sqlx::query_scalar("SELECT created_by_tailor_id FROM users WHERE id = $1")

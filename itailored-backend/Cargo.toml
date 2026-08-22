@@ -28,5 +28,5 @@ hmac    = "0.12"
 sha2    = "0.10"
 hex     = "0.4"
 # QR code generation for tailor profile URLs
-qrcode = "0.14"
-image  = { version = "0.24", default-features = false, features = ["png"] }
+qrcode = { version = "0.14", features = ["image"] }
+image  = { version = "0.25", default-features = false, features = ["png"] }
