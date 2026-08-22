@@ -1,0 +1,24 @@
+# ── Rust / Cargo ──────────────────────────────────────────────────────────────
+target/
+Cargo.lock          # kept for binaries; remove this line if you prefer to commit it
+
+# ── Environment / secrets ─────────────────────────────────────────────────────
+.env
+*.env.local
+*.env.production
+
+# ── Node / Frontend ───────────────────────────────────────────────────────────
+node_modules/
+dist/
+.vite/
+
+# ── Uploaded files (runtime artefacts, not source) ───────────────────────────
+itailored-backend/uploads/
+
+# ── OS / editor ───────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
